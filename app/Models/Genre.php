@@ -2,16 +2,9 @@
 
 namespace App\Models;
 
-class Genre
+use Illuminate\Database\Eloquent\Model;
+
+class Genre extends Model
 {
-    public static function all()
-    {
-        return [
-            ['id' => 1, 'nama' => 'Sci-Fi'],
-            ['id' => 2, 'nama' => 'Horror'],
-            ['id' => 3, 'nama' => 'Romance'],
-            ['id' => 4, 'nama' => 'Adventure'],
-            ['id' => 5, 'nama' => 'Mystery'],
-        ];
-    }
+    protected $table = 'genres';
 }

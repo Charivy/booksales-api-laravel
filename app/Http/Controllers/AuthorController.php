@@ -7,9 +7,9 @@ use Illuminate\Http\Request;
 
 class AuthorController extends Controller
 {
-    public function index()
-    {
+    public function index(){
         $authors = Author::all();
+        
         return view('authors', compact('authors'));
     }
 }

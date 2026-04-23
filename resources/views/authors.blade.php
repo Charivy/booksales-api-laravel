@@ -19,15 +19,15 @@
     <table>
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Nama Penulis</th>
+                <th>Nama</th>
+                <th>Biografi Singkat</th>
             </tr>
         </thead>
         <tbody>
             @foreach($authors as $author)
                 <tr>
-                    <td>{{ $author['id'] }}</td>
-                    <td>{{ $author['nama'] }}</td>
+                    <td>{{ $author['name'] }}</td>
+                    <td>{{ $author['bio'] }}</td>
                 </tr>
             @endforeach
         </tbody>
@@ -35,6 +35,8 @@
 
     <br>
     <a href="/genres">Lihat Daftar Genre</a>
+    <br>
+    <a href="/books">Lihat Daftar Buku</a>
 
 </body>
 </html>
