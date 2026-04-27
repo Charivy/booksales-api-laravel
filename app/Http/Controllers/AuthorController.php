@@ -53,4 +53,78 @@ class AuthorController extends Controller
             'data' => $author
         ], 201);
     }
+
+    public function show(string $id) {
+        $author = Author::find($id);
+
+        if(!$author){
+            return response()->json([
+                'success' => false,
+                'message' => 'Resource not Found'
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Get detail resource',
+            'data' => $author
+        ], 200);
+    }
+
+    public function update(string $id, Request $request){
+        // 1. Mencari Data
+        $author = Author::find($id);
+
+        if (!$author){
+            return response()->json([
+                'success' => false,
+                'message' => 'Resource not Found'
+            ], 404);
+        }
+
+        // 2. Validasi Data
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:100',
+            'bio' => 'required|string'
+        ]);
+
+        if($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => $validator->errors()
+            ], 422);
+        }
+
+        // 3. Siapkan data yang ingin diupdate
+        $data = [
+            'name' => $request->name,
+            'bio' => $request->bio
+        ];
+
+        // 4. Update data baru ke database
+        $author->update($data);
+        return response()->json([
+            'success' => true,
+            'message' => 'Resource updated successfully!',
+            'data' => $author
+        ], 200);
+    }
+
+    public function destroy(string $id) {
+        $author = Author::find($id);
+
+        if(!$author){
+            return response()->json([
+                'success' => false,
+                'message' => 'Resource not Found'
+            ], 404);
+        }
+
+        $author->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Delete successful',
+        ], 200);
+    }
 }
